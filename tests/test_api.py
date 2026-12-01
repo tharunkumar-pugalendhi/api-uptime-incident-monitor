@@ -197,7 +197,7 @@ def test_dashboard_returns_html():
 
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
-    assert "API Pulse" in response.text
+    assert "Pingably" in response.text
     assert "Automated Incident Log" in response.text
 
 
@@ -285,3 +285,25 @@ async def test_lifespan_initializes_and_stops_task(monkeypatch):
         assert init_called == [True]
 
     assert init_called == [True]
+
+
+def test_dashboard_serves_redesigned_pages_and_theme_controls():
+    client = TestClient(main.app)
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    for expected in (
+        'id="page-overview"',
+        'id="page-monitors"',
+        'id="page-detail"',
+        'id="page-analytics"',
+        'id="page-incidents"',
+        'id="page-intelligence"',
+        'id="page-settings"',
+        'id="detail-chart"',
+        'id="detail-timeline"',
+        'id="theme-toggle"',
+        'Automated Incident Log',
+    ):
+        assert expected in response.text
