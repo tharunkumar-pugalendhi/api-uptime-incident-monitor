@@ -933,6 +933,79 @@
         font-size: 11px;
         text-align: center;
       }
+
+      /* Pingably UX refinement: compact activity, clear subtabs and aligned data rows */
+      .incident-summary{max-width:340px}.sidebar-activity{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;margin:18px 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);text-align:left;cursor:pointer}
+      .sidebar-activity:hover{border-color:var(--accent);box-shadow:0 0 0 1px #5df8d822}
+      .sidebar-activity-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px}
+      .sidebar-activity-head small,.sidebar-activity-foot{color:var(--muted);font-size:10px}
+      .mini-heatmap{box-sizing:border-box;display:grid;width:100%;max-width:100%;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,12px);grid-auto-flow:row;gap:4px;margin:10px 0;align-content:start;overflow:hidden}
+      .mini-day{display:block;width:100%;height:12px;aspect-ratio:auto;border-radius:3px;background:var(--line);min-width:0;min-height:0}
+      .endpoint-heatmap{grid-template-rows:repeat(4,16px);gap:6px;max-width:420px}
+      .endpoint-heatmap .mini-day{height:16px;border-radius:4px}
+      .endpoint-activity-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 16px}
+      .endpoint-activity-card .mini-heatmap{flex:0 1 360px;margin:0}
+      .endpoint-activity-copy{min-width:170px}
+      .mini-day.healthy,.calendar-day.healthy{background:#26b98b}
+      .mini-day.degraded,.calendar-day.degraded{background:#d6a449}
+      .mini-day.down,.calendar-day.down{background:#e45d78}
+      .mini-day.empty,.calendar-day.empty{background:var(--panel2);border:1px solid var(--line)}
+      .sidebar-activity-foot{display:block;text-align:right}
+      .subtabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:9px}
+      .subtab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:700}
+      .subtab.active{color:var(--text);background:var(--panel2);border-color:var(--line);box-shadow:inset 0 -2px var(--accent)}
+      .subpage{display:none}.subpage.active{display:block}
+      .calendar-nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+      .uptime-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+      .calendar-weekday{text-align:center;color:var(--muted);font-size:11px;padding:5px}
+      .calendar-day{min-height:66px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:8px;text-align:left;color:var(--text);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+      .calendar-day:disabled{cursor:default;opacity:.55}
+      .calendar-day.selected{outline:2px solid var(--accent);outline-offset:1px}
+      .calendar-day .day-number{font-weight:750;font-size:13px}
+      .calendar-day small{font-size:10px;color:var(--muted)}
+      .calendar-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:15px;color:var(--muted);font-size:11px}
+      .calendar-legend span{display:flex;align-items:center;gap:6px}.calendar-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+      .calendar-legend .healthy{background:#26b98b}.calendar-legend .degraded{background:#d6a449}.calendar-legend .down{background:#e45d78}.calendar-legend .empty-day{background:var(--panel2);border:1px solid var(--line)}
+      .calendar-detail{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:12px}
+      .insight-list{display:grid;gap:10px}
+      .insight-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.2fr) minmax(120px,.5fr);gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);cursor:pointer;min-width:0}
+      .insight-row:hover{border-color:var(--accent)}
+      .insight-row small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
+      .insight-score{text-align:right;font-size:18px;font-weight:800;white-space:nowrap}
+      .incident{display:grid;grid-template-columns:minmax(180px,1.1fr) 105px minmax(220px,2fr) minmax(130px,.7fr);gap:14px;align-items:center;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:13px 15px;margin:9px 0;background:var(--panel2)}
+      .incident.resolved{border-left-color:var(--green)}
+      .incident-name,.incident-status,.incident-reason,.incident-meta{min-width:0}
+      .incident-status{text-align:center}.incident-reason{line-height:1.4;overflow-wrap:anywhere}.incident-meta{text-align:right;color:var(--muted);font-size:11px}
+      .filter-advanced{margin:8px 0}.filter-advanced summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:650;padding:6px 0}
+      .filter-advanced .toolbar{padding:8px 0}
+      .filters-primary{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;max-width:100%}
+      .filters-primary .field{box-sizing:border-box;width:auto!important;flex:0 1 185px;min-width:145px;max-width:230px}
+      .filters-primary .btn{flex:0 0 auto;white-space:nowrap}
+      .custom-date{display:none}.custom-date-row{display:none}.custom-range .custom-date{display:inline-block}.custom-range .custom-date-row{display:flex}
+      .filter-advanced .toolbar .field{box-sizing:border-box;flex:0 1 185px;min-width:145px;max-width:230px}
+      .filters-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+      .pagination-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+      .pagination-controls{display:flex;align-items:center;gap:8px}
+
+      /* Incident toolbar and per-endpoint monthly uptime calendar */
+      .incident-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;width:100%;min-width:0}
+      .incident-heading-copy{min-width:220px;flex:1 1 260px}
+      .incident-heading-filters{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex:0 1 auto;min-width:0;flex-wrap:wrap}
+      .incident-heading-filters .field{width:auto!important;min-width:112px;max-width:154px;flex:0 1 145px;padding:8px 9px;font-size:11px}
+      .incident-heading-filters .btn{white-space:nowrap;padding:8px 10px;font-size:11px}
+      .incident-custom-dates{display:none;justify-content:flex-end;gap:8px;margin-top:8px}
+      .page-incidents-custom .incident-custom-dates{display:flex}.page-incidents-custom .custom-date{display:inline-block}
+      .incident-custom-dates .field{width:auto;max-width:170px}
+      .endpoint-month-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+      .endpoint-month-grid .calendar-day{min-width:0;min-height:58px;padding:7px;border-radius:8px}
+      .endpoint-month-grid .calendar-day small{font-size:9px;line-height:1.2}
+      .uptime-calendar-head{align-items:center}
+      .calendar-legend .healthy{background:#26b98b}.calendar-legend .degraded{background:#d6a449}.calendar-legend .down{background:#e45d78}.calendar-legend .empty-day{background:var(--panel2);border:1px solid var(--line)}
+      @media(max-width:1050px){.incident-heading-row{display:block}.incident-heading-filters{justify-content:flex-start;margin-top:12px}}
+      @media(max-width:720px){.incident-heading-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.incident-heading-filters .field{max-width:none;width:100%!important}.incident-heading-filters .btn{width:100%}.uptime-calendar-head{align-items:flex-start;flex-direction:column}.endpoint-month-grid{gap:3px}.endpoint-month-grid .calendar-day{min-height:45px;padding:5px}.endpoint-month-grid .calendar-day small{font-size:8px}.incident-custom-dates{justify-content:flex-start;flex-wrap:wrap}}
+
+      @media(max-width:900px){.incident{grid-template-columns:minmax(0,1fr) 100px}.incident-reason{grid-column:1}.incident-meta{grid-column:2;grid-row:2}.insight-row{grid-template-columns:1fr 1fr}.insight-score{grid-column:2;grid-row:1;text-align:right}}
+      @media(max-width:720px){.sidebar-activity{display:none}.uptime-month-grid{gap:3px}.calendar-day{min-height:48px;padding:5px}.calendar-day small{font-size:9px}.incident{grid-template-columns:1fr;gap:7px}.incident-status,.incident-meta{text-align:left;grid-column:auto;grid-row:auto}.insight-row{grid-template-columns:1fr}.insight-score{grid-column:auto;grid-row:auto;text-align:left}}
       @media (max-width: 1050px) {
         .sidebar {
           width: 210px;
@@ -1069,16 +1142,23 @@
             <span class="ico">◫</span>Overview</button
           ><button data-page="monitors">
             <span class="ico">◉</span>Monitors</button
+          ><button data-page="add-monitor">
+            <span class="ico">＋</span>Add Monitor</button
           ><button data-page="analytics">
             <span class="ico">⌁</span>Analytics</button
           ><button data-page="incidents">
             <span class="ico">⚑</span>Incidents</button
           ><button data-page="intelligence">
-            <span class="ico">✧</span>Intelligence</button
+            <span class="ico">✧</span>Insights</button
           ><button data-page="settings">
             <span class="ico">⚙</span>Settings
           </button>
         </nav>
+        <button class="sidebar-activity" id="sidebar-activity" type="button" aria-label="Open uptime calendar in Analytics">
+          <span class="sidebar-activity-head"><b>Uptime activity</b><small>Last 28 days ↗</small></span>
+          <span id="sidebar-heatmap" class="mini-heatmap" aria-hidden="true"></span>
+          <span class="sidebar-activity-foot">View full calendar</span>
+        </button>
         <div class="side-bottom">
           Live checks · Historical insights<br />Pingably · Real-time monitoring
         </div>
@@ -1196,40 +1276,17 @@
               </table>
             </div>
           </div>
-          <div class="card" style="margin-top: 16px">
-            <div class="section-head">
-              <div>
-                <h2>Add a monitor</h2>
-                <p>Track an HTTP or HTTPS endpoint. SLA range: 50–10000 ms.</p>
-              </div>
-            </div>
+        </section>
+        <section class="page" id="page-add-monitor">
+          <div class="card">
+            <div class="section-head"><div><h2>Add a new monitor</h2><p>Register an HTTP or HTTPS endpoint and start checking it immediately.</p></div></div>
             <form id="add-form" class="form-grid">
-              <input
-                class="field"
-                id="new-name"
-                required
-                minlength="2"
-                maxlength="60"
-                placeholder="Monitor name"
-              /><input
-                class="field"
-                id="new-url"
-                type="url"
-                required
-                placeholder="https://api.example.com"
-              /><input
-                class="field"
-                id="new-sla"
-                type="number"
-                min="50"
-                max="10000"
-                value="800"
-                required
-                aria-label="SLA milliseconds"
-              /><button class="btn primary" type="submit" id="add-btn">
-                + Add monitor
-              </button>
+              <input class="field" id="new-name" required minlength="2" maxlength="60" placeholder="Monitor name" />
+              <input class="field" id="new-url" type="url" required placeholder="https://api.example.com" />
+              <input class="field" id="new-sla" type="number" min="50" max="10000" value="800" required aria-label="SLA milliseconds" />
+              <button class="btn primary" type="submit" id="add-btn">＋ Add monitor</button>
             </form>
+            <p class="muted" style="margin-top:12px">SLA target: 50–10,000 ms. A response can be reachable but degraded when it exceeds this target.</p>
           </div>
         </section>
         <section class="page" id="page-detail">
@@ -1285,39 +1342,52 @@
               </div>
             </div>
             <div class="card">
-              <div class="section-head">
+              <div class="section-head uptime-calendar-head">
                 <div>
                   <h2>Uptime timeline</h2>
-                  <p>Each segment represents one recorded health check</p>
+                  <p>Daily health summary for this API · select a day for details</p>
+                </div>
+                <div class="calendar-nav">
+                  <button class="btn" id="endpoint-calendar-prev" aria-label="Previous month">←</button>
+                  <b id="endpoint-calendar-month">—</b>
+                  <button class="btn" id="endpoint-calendar-next" aria-label="Next month">→</button>
                 </div>
               </div>
-              <div id="detail-timeline" class="timeline"></div>
-              <div class="legend">
-                <span style="--legend: var(--green)">Healthy</span
-                ><span style="--legend: var(--yellow)">Degraded</span
-                ><span style="--legend: var(--red)">Down</span>
+              <div id="endpoint-uptime-calendar" class="uptime-month-grid endpoint-month-grid"></div>
+              <div class="calendar-legend">
+                <span><i class="healthy"></i>Mostly healthy</span>
+                <span><i class="degraded"></i>Mostly degraded</span>
+                <span><i class="down"></i>Mostly down</span>
+                <span><i class="empty-day"></i>No checks</span>
               </div>
-              <p class="muted" style="font-size: 11px; margin-top: 15px">
-                Timeline reflects observed checks, not continuous availability
-                between checks.
-              </p>
+              <div id="endpoint-calendar-detail" class="calendar-detail muted">Select a day to see its recorded check counts.</div>
+              <p class="muted" style="font-size:11px;margin-top:12px">Colors show the most frequent recorded status for each day. Ties use the more severe status. This summarizes checks, not continuous availability between checks.</p>
             </div>
           </div>
           <div class="card" style="margin-top: 16px">
             <div class="section-head">
               <div>
                 <h2>Check history</h2>
-                <p>Recorded timestamps and HTTP observations</p>
+                <p>Filter observations and browse the complete check record.</p>
               </div>
             </div>
+            <div class="filters-primary" style="margin:12px 0">
+              <select class="field" id="history-range"><option value="all">Any date</option><option value="today">Today</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="custom">Custom range…</option></select>
+              <select class="field" id="history-status"><option value="">All statuses</option><option>HEALTHY</option><option>DEGRADED</option><option>DOWN</option></select>
+              <input class="field custom-date" id="history-from" type="date" aria-label="History start date" />
+              <input class="field custom-date" id="history-to" type="date" aria-label="History end date" />
+              <button class="btn" id="history-apply">Apply</button>
+            </div>
+            <details class="filter-advanced"><summary>Advanced filters · response time and HTTP code</summary><div class="toolbar"><input class="field" id="history-min" type="number" min="0" placeholder="Min ms" /><input class="field" id="history-max" type="number" min="0" placeholder="Max ms" /><input class="field" id="history-code" type="number" min="100" max="599" placeholder="HTTP code" /></div></details>
             <div id="history-list" class="history-list">
               <div class="empty">Loading…</div>
             </div>
+            <div class="pagination-bar"><span class="muted" id="history-count">—</span><div class="pagination-controls"><label class="muted" for="history-size">Rows</label><select class="field" id="history-size"><option selected>10</option><option>25</option><option>50</option><option>100</option></select><button class="btn" id="history-prev">← Previous</button><span class="muted" id="history-page">Page 1</span><button class="btn" id="history-next">Next →</button></div></div>
           </div>
           <div class="card" style="margin-top: 16px">
             <div class="section-head">
               <div>
-                <h2>Reliability insight</h2>
+                <h2>Performance Insights</h2>
                 <p>Statistical analysis of recent observations</p>
               </div>
             </div>
@@ -1325,69 +1395,67 @@
           </div>
         </section>
         <section class="page" id="page-analytics">
-          <div class="grid stats">
-            <div class="card">
-              <div class="stat-label">Average recorded uptime</div>
-              <div class="stat-value green" id="analytics-uptime">—</div>
-              <div class="stat-foot">Across configured monitors</div>
+          <div class="subtabs" data-tab-group="analytics">
+            <button class="subtab active" data-tab="analytics-overview">Overview</button>
+            <button class="subtab" data-tab="analytics-activity">Uptime activity</button>
+          </div>
+          <div class="subpage active" id="analytics-overview">
+            <div class="grid stats">
+              <div class="card"><div class="stat-label">Average recorded uptime</div><div class="stat-value green" id="analytics-uptime">—</div><div class="stat-foot">Across configured monitors</div></div>
+              <div class="card"><div class="stat-label">Average current latency</div><div class="stat-value" id="analytics-latency">—</div><div class="stat-foot">Available current readings</div></div>
+              <div class="card"><div class="stat-label">Total checks recorded</div><div class="stat-value" id="analytics-checks">—</div><div class="stat-foot">All retained observations</div></div>
+              <div class="card"><div class="stat-label">Monitors with data</div><div class="stat-value" id="analytics-data">—</div><div class="stat-foot">At least one recorded check</div></div>
             </div>
             <div class="card">
-              <div class="stat-label">Average current latency</div>
-              <div class="stat-value" id="analytics-latency">—</div>
-              <div class="stat-foot">Available current readings</div>
+              <div class="section-head"><div><h2>Recorded uptime by monitor</h2><p>HEALTHY and DEGRADED count as reachable; SLA compliance is tracked separately.</p></div></div>
+              <div id="analytics-bars" class="monitor-list"></div>
             </div>
-            <div class="card">
-              <div class="stat-label">Total checks recorded</div>
-              <div class="stat-value" id="analytics-checks">—</div>
-              <div class="stat-foot">All retained observations</div>
-            </div>
-            <div class="card">
-              <div class="stat-label">Monitors with data</div>
-              <div class="stat-value" id="analytics-data">—</div>
-              <div class="stat-foot">At least one recorded check</div>
+            <div class="grid stats" style="margin-top:16px" id="percentile-cards">
+              <div class="card"><div class="stat-label">Average monitor P50</div><div class="stat-value" id="analytics-p50">—</div><div class="stat-foot">Median successful response</div></div>
+              <div class="card"><div class="stat-label">Average monitor P95</div><div class="stat-value" id="analytics-p95">—</div><div class="stat-foot">95% of successful responses are at or below</div></div>
+              <div class="card"><div class="stat-label">Average monitor P99</div><div class="stat-value" id="analytics-p99">—</div><div class="stat-foot">Tail-latency indicator</div></div>
             </div>
           </div>
-          <div class="card">
-            <div class="section-head">
-              <div>
-                <h2>Recorded uptime by monitor</h2>
-                <p>
-                  Calculated from stored health checks; HEALTHY and DEGRADED
-                  count as reachable.
-                </p>
-              </div>
+          <div class="subpage" id="analytics-activity">
+            <div class="card">
+              <div class="section-head"><div><h2>Uptime calendar</h2><p>Each day summarizes recorded checks across your monitors. Select a day to inspect its counts.</p></div><div class="calendar-nav"><button class="btn" id="calendar-prev" aria-label="Previous month">←</button><b id="calendar-month">—</b><button class="btn" id="calendar-next" aria-label="Next month">→</button></div></div>
+              <div id="uptime-calendar" class="uptime-month-grid"></div>
+              <div class="calendar-legend"><span><i class="healthy"></i>All healthy</span><span><i class="degraded"></i>At least one degraded</span><span><i class="down"></i>At least one down</span><span><i class="empty-day"></i>No checks</span></div>
+              <div id="calendar-day-detail" class="calendar-detail muted">Select a day to see its recorded check counts.</div>
             </div>
-            <div id="analytics-bars" class="monitor-list"></div>
+            <div class="card" style="margin-top:16px"><div class="section-head"><div><h2>Monitor comparison</h2><p>Availability, SLA compliance and response-time percentiles.</p></div></div><div class="table-wrap"><table><thead><tr><th>Monitor</th><th>Availability</th><th>SLA compliance</th><th>P50</th><th>P95</th><th>P99</th><th>Checks</th></tr></thead><tbody id="analytics-comparison"><tr><td colspan="7" class="empty">Loading analytics…</td></tr></tbody></table></div></div>
           </div>
         </section>
         <section class="page" id="page-incidents">
           <div class="card">
-            <div class="section-head">
-              <div>
+            <div class="incident-heading-row">
+              <div class="incident-heading-copy">
                 <h2>Automated Incident Log</h2>
                 <p>Outages and recoveries detected by the monitoring worker</p>
               </div>
+              <div class="incident-heading-filters">
+                <select class="field" id="incident-range" aria-label="Incident date range"><option value="all">Any date</option><option value="today">Today</option><option value="24h">Last 24 hours</option><option value="7d" selected>Last 7 days</option><option value="30d">Last 30 days</option><option value="custom">Custom range…</option></select>
+                <select class="field" id="incident-status" aria-label="Incident status"><option value="">All statuses</option><option value="OPEN">Open</option><option value="RESOLVED">Resolved</option></select>
+                <select class="field" id="incident-type" aria-label="Incident type"><option value="">All types</option><option value="DOWN">Down</option><option value="DEGRADED">Degraded</option><option value="RECOVERED">Recovered</option></select>
+                <button class="btn" id="incident-apply">Apply</button>
+                <button class="btn" id="incident-export">↓ Export CSV</button>
+              </div>
             </div>
-            <div id="incident-list">
-              <div class="empty">Loading incidents…</div>
-            </div>
+            <div class="incident-custom-dates custom-date-row"><input class="field custom-date" id="incident-from" type="date" aria-label="Incident start date" /><input class="field custom-date" id="incident-to" type="date" aria-label="Incident end date" /></div>
+            <div class="incident-summary" style="margin-top:12px"><div class="card"><div class="stat-label">Mean time to recovery</div><div class="stat-value" id="incident-mttr">—</div><div class="stat-foot">Average duration of resolved incidents in the selected result set</div></div></div>
+            <details class="filter-advanced"><summary>More filters · monitor, search and duration</summary><div class="toolbar"><select class="field" id="incident-endpoint"><option value="">All monitors</option></select><input class="field" id="incident-search" placeholder="Search endpoint or reason" /><input class="field" id="incident-min-duration" type="number" min="0" placeholder="Min duration min" /><input class="field" id="incident-max-duration" type="number" min="0" placeholder="Max duration min" /></div></details>
+            <div id="incident-list"><div class="empty">Loading incidents…</div></div>
+            <div class="pagination-bar"><span class="muted" id="incident-count">—</span><div class="pagination-controls"><label class="muted" for="incident-size">Rows</label><select class="field" id="incident-size"><option selected>10</option><option>25</option><option>50</option><option>100</option></select><button class="btn" id="incident-prev">← Previous</button><span class="muted" id="incident-page">Page 1</span><button class="btn" id="incident-next">Next →</button></div></div>
           </div>
         </section>
         <section class="page" id="page-intelligence">
-          <div class="card">
-            <div class="section-head">
-              <div>
-                <h2>API intelligence</h2>
-                <p>Latency anomaly detection and reliability scoring</p>
-              </div>
-              <button class="btn" id="intelligence-refresh">
-                ↻ Refresh insights
-              </button>
-            </div>
-            <div id="intelligence-list" class="monitor-list">
-              <div class="empty">Loading intelligence…</div>
-            </div>
+          <div class="section-head insights-heading"><div><h2>Performance insights</h2><p>Explore endpoint reliability separately from latency behavior.</p></div><button class="btn" id="intelligence-refresh">↻ Refresh insights</button></div>
+          <div class="subtabs" data-tab-group="insights">
+            <button class="subtab active" data-tab="insights-reliability">Reliability</button>
+            <button class="subtab" data-tab="insights-performance">Latency &amp; anomalies</button>
           </div>
+          <div class="subpage active" id="insights-reliability"><div id="intelligence-reliability" class="insight-list"><div class="empty">Loading reliability insights…</div></div></div>
+          <div class="subpage" id="insights-performance"><div id="intelligence-performance" class="insight-list"><div class="empty">Loading performance insights…</div></div></div>
         </section>
         <section class="page" id="page-settings">
           <div class="card">
@@ -1518,13 +1586,15 @@
           detail: "API details",
           analytics: "Analytics",
           incidents: "Incidents",
-          intelligence: "Intelligence",
+          intelligence: "Insights",
+          "add-monitor": "Add Monitor",
           settings: "Settings",
         };
         $("page-title").textContent = names[page] || "Overview";
         $("crumb").textContent =
           "WORKSPACE / " + (names[page] || page).toUpperCase();
-        if (page === "analytics") renderAnalytics();
+        if (page === "analytics") loadAdvancedAnalytics();
+        if (page === "incidents") loadIncidentPage(true);
         if (page === "intelligence") loadIntelligence();
       }
       document
@@ -1537,6 +1607,19 @@
         .forEach((b) =>
           b.addEventListener("click", () => navigate(b.dataset.goto)),
         );
+      document.querySelectorAll("[data-tab-group]").forEach(group => {
+        group.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => {
+          const target = button.dataset.tab;
+          group.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === button));
+          const page = group.closest(".page");
+          page.querySelectorAll(".subpage").forEach(p => p.classList.toggle("active", p.id === target));
+        }));
+      });
+      $("sidebar-activity").addEventListener("click", () => {
+        navigate("analytics");
+        document.querySelector('[data-tab="analytics-activity"]').click();
+        $("calendar-day-detail").scrollIntoView({behavior:"smooth",block:"center"});
+      });
       function applyTheme(t) {
         document.documentElement.dataset.theme = t;
         $("theme-toggle").textContent = t === "dark" ? "☼" : "☾";
@@ -1730,7 +1813,7 @@
                   `<tr data-id="${Number(e.id)}"><td><b>${esc(e.name)}</b><span class="url">${esc(e.url)}</span></td><td>${badge(e.current_status)}</td><td>${esc(e.last_status_code ?? "—")}</td><td>${num(e.last_latency_ms)} ms</td><td><b>${num(e.uptime_pct)}%</b><div class="bar" style="margin-top:6px"><i style="width:${Math.max(0, Math.min(100, Number(e.uptime_pct) || 0))}%"></i></div></td><td>${date(e.last_checked_at)}</td><td><button class="btn danger" data-delete="${Number(e.id)}">Delete</button></td></tr>`,
               )
               .join("")
-          : '<tr><td colspan="7" class="empty">No monitors yet. Add your first API above.</td></tr>';
+          : '<tr><td colspan="7" class="empty">No monitors yet. Add your first API from Add Monitor.</td></tr>';
       }
       function renderStats() {
         const healthy = endpoints.filter(
@@ -1761,9 +1844,12 @@
           endpoints = d.endpoints || [];
           incidents = d.incidents || [];
           renderStats();
+          renderAnalytics();
           renderMonitorList();
           renderTable();
           renderIncidents();
+          populateIncidentEndpoints();
+          loadIncidentPage(true);
           const select = $("overview-endpoint"),
             old = select.value;
           select.innerHTML = endpoints
@@ -1798,23 +1884,83 @@
         const e = endpoints.find((x) => Number(x.id) === Number(id));
         if (!e) return;
         detailEndpoint = e;
+        endpointCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+        selectedEndpointCalendarDate = "";
         navigate("detail");
         $("detail-name").textContent = e.name;
         $("detail-url").textContent = e.url;
         $("detail-range").value = "86400000";
+        historyPage = 0;
         await loadDetail();
       }
+      let endpointCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      let selectedEndpointCalendarDate = "";
+      let endpointDailyChecks = {};
+      function endpointDayStatus(day) {
+        if (!day || !day.total) return "empty";
+        const max = Math.max(day.healthy, day.degraded, day.down);
+        // On ties, choose the more severe state: DOWN > DEGRADED > HEALTHY.
+        if (day.down === max) return "down";
+        if (day.degraded === max) return "degraded";
+        return "healthy";
+      }
+      function renderEndpointHeatmap(rows) {
+        endpointDailyChecks = {};
+        (rows || []).forEach(r => {
+          const key = String(r.date || "").slice(0, 10);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+          endpointDailyChecks[key] = {
+            healthy:Number(r.healthy||0), degraded:Number(r.degraded||0),
+            down:Number(r.down||0), total:Number(r.total||0)
+          };
+        });
+        renderEndpointCalendarMonth();
+        if (selectedEndpointCalendarDate && endpointDailyChecks[selectedEndpointCalendarDate]) showEndpointCalendarDay(selectedEndpointCalendarDate);
+      }
+      function renderEndpointCalendarMonth() {
+        const year=endpointCalendarMonth.getFullYear(), month=endpointCalendarMonth.getMonth();
+        $("endpoint-calendar-month").textContent=endpointCalendarMonth.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+        const first=new Date(year,month,1), offset=(first.getDay()+6)%7, count=new Date(year,month+1,0).getDate();
+        const today=new Date(); const html=[];
+        ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>html.push(`<div class="calendar-weekday">${d}</div>`));
+        for(let i=0;i<offset;i++) html.push('<div class="calendar-blank"></div>');
+        for(let day=1;day<=count;day++){
+          const key=[year,String(month+1).padStart(2,"0"),String(day).padStart(2,"0")].join("-");
+          const entry=endpointDailyChecks[key], future=new Date(year,month,day)>new Date(today.getFullYear(),today.getMonth(),today.getDate());
+          const status=endpointDayStatus(entry), selected=selectedEndpointCalendarDate===key?"selected":"";
+          const healthyRate=entry&&entry.total?(entry.healthy/entry.total*100).toFixed(0)+"% healthy":"No checks";
+          const summary=entry?`${entry.total} checks · ${entry.healthy} healthy · ${entry.degraded} degraded · ${entry.down} down`:"No checks recorded";
+          html.push(`<button class="calendar-day ${status} ${selected}" data-endpoint-calendar-date="${key}" ${future?"disabled":""} title="${key}: ${summary}"><span class="day-number">${day}</span><small>${entry?healthyRate:"—"}</small></button>`);
+        }
+        $("endpoint-uptime-calendar").innerHTML=html.join("");
+        const earliest=new Date(today.getFullYear(),today.getMonth()-23,1);
+        $("endpoint-calendar-prev").disabled=new Date(year,month,1)<=earliest;
+        $("endpoint-calendar-next").disabled=year===today.getFullYear()&&month===today.getMonth();
+      }
+      function showEndpointCalendarDay(key) {
+        const day=endpointDailyChecks[key];
+        selectedEndpointCalendarDate=key;
+        document.querySelectorAll("[data-endpoint-calendar-date]").forEach(b=>b.classList.toggle("selected",b.dataset.endpointCalendarDate===key));
+        $("endpoint-calendar-detail").innerHTML=day
+          ? `<b>${key}</b> · ${day.total} checks <span class="green">· ${day.healthy} healthy</span> <span class="yellow">· ${day.degraded} degraded</span> <span class="red">· ${day.down} down</span><br><span class="muted">Healthy check rate: ${(day.healthy/day.total*100).toFixed(1)}% · Reachable availability (healthy + degraded): ${((day.healthy+day.degraded)/day.total*100).toFixed(1)}%</span>`
+          : `<b>${key}</b> · No checks were recorded.`;
+      }
+      $("endpoint-uptime-calendar").addEventListener("click",e=>{const b=e.target.closest("[data-endpoint-calendar-date]");if(b)showEndpointCalendarDay(b.dataset.endpointCalendarDate)});
+      $("endpoint-calendar-prev").addEventListener("click",()=>{endpointCalendarMonth=new Date(endpointCalendarMonth.getFullYear(),endpointCalendarMonth.getMonth()-1,1);renderEndpointCalendarMonth()});
+      $("endpoint-calendar-next").addEventListener("click",()=>{endpointCalendarMonth=new Date(endpointCalendarMonth.getFullYear(),endpointCalendarMonth.getMonth()+1,1);renderEndpointCalendarMonth()});
       async function loadDetail() {
         if (!detailEndpoint) return;
         const id = Number(detailEndpoint.id);
         $("detail-chart").innerHTML =
           '<div class="chart-empty">Loading history…</div>';
         try {
-          const [h, intel] = await Promise.all([
+          const [h, intel, calendar] = await Promise.all([
             api(`/api/endpoints/${id}/history?limit=500`),
             api("/api/intelligence"),
+            api(`/api/endpoints/${id}/uptime-calendar?days=730`),
           ]);
           detailHistory = h.history || [];
+          renderEndpointHeatmap(calendar.days || []);
           const span = $("detail-range").value,
             cutoff = span === "all" ? 0 : Date.now() - Number(span);
           const rows = detailHistory.filter((r) => {
@@ -1834,14 +1980,6 @@
             (rows.length ? "%" : "");
           $("detail-count").textContent = rows.length;
           svgLineChart($("detail-chart"), rows);
-          $("detail-timeline").innerHTML = rows.length
-            ? rows
-                .map(
-                  (r) =>
-                    `<div class="segment ${statusClass(r.status)}" title="${esc(r.checked_at)} · ${esc(r.status)} · ${num(r.latency_ms)} ms"></div>`,
-                )
-                .join("")
-            : '<span class="muted">No checks in this period.</span>';
           $("history-list").innerHTML = rows.length
             ? rows
                 .slice()
@@ -1856,8 +1994,9 @@
             (x) => Number(x.endpoint_id) === id,
           );
           $("detail-insight").innerHTML = insight
-            ? `<div class="insight"><b>${esc(insight.reliability_label)} · ${insight.reliability_score === null ? "No score" : num(insight.reliability_score) + " / 100"}</b>${esc(insight.insight)}<div class="muted" style="margin-top:7px">Baseline latency: ${num(insight.baseline_latency_ms)} ms · Deviation: ${insight.latency_deviation_pct === null ? "—" : num(insight.latency_deviation_pct) + "%"} · ${insight.anomaly_detected ? "Anomaly detected" : "No anomaly detected"}</div></div>`
+            ? `<div class="insight"><b>${esc(insight.reliability_label)} · ${insight.reliability_score === null ? "No score" : num(insight.reliability_score) + " / 100"}</b>${esc(insight.insight)}<div class="muted" style="margin-top:7px">Baseline latency: ${num(insight.baseline_latency_ms)} ms · Deviation: ${insight.latency_deviation_pct === null ? "—" : num(insight.latency_deviation_pct) + "%"} · ${insight.anomaly_detected ? "Unusual activity detected" : "No unusual latency deviation detected"}</div><div class="muted" style="margin-top:7px">${esc(insight.no_anomaly_explanation || "No anomaly does not guarantee endpoint health.")}</div><div style="margin-top:8px"><b>Recommendation:</b> ${esc(insight.recommendation || "Continue monitoring.")}</div><div class="muted" style="margin-top:6px">${esc(insight.score_explanation || "Reliability score methodology.")}</div></div>`
             : '<div class="muted">No intelligence data available.</div>';
+          await loadHistoryPage();
         } catch (e) {
           $("detail-chart").innerHTML =
             `<div class="chart-empty">${esc(e.message)}</div>`;
@@ -1898,21 +2037,158 @@
               .join("")
           : '<div class="empty">No monitors available.</div>';
       }
+      let historyPage = 0, historyTotal = 0, incidentPage = 0, incidentTotal = 0;
+      const dateOverrides = {history:null, incidents:null};
+      function dateRange(prefix, range) {
+        const from=$(prefix+"-from"), to=$(prefix+"-to");
+        const overrideKey=prefix==="incident"?"incidents":prefix;
+        dateOverrides[overrideKey]=null;
+        if(range==="custom") return;
+        from.value=""; to.value="";
+        if(range==="all") return;
+        const now=new Date(), end=now.toISOString();
+        const start=new Date(now);
+        if(range==="today") start.setHours(0,0,0,0);
+        else start.setTime(now.getTime()-(range==="24h"?86400000:range==="7d"?7*86400000:30*86400000));
+        dateOverrides[overrideKey]={from:start.toISOString(),to:end};
+      }
+      $("history-range").addEventListener("change",e=>{dateRange("history",e.target.value);$("history-range").closest(".card").classList.toggle("custom-range",e.target.value==="custom");historyPage=0;loadHistoryPage()});
+      $("incident-range").addEventListener("change",e=>{dateRange("incident",e.target.value);$("page-incidents").classList.toggle("page-incidents-custom",e.target.value==="custom");loadIncidentPage(true)});
+      ["history-from","history-to"].forEach(id=>$(id).addEventListener("change",()=>{$("history-range").value="custom";$("history-range").closest(".card").classList.add("custom-range");dateOverrides.history=null}));
+      ["incident-from","incident-to"].forEach(id=>$(id).addEventListener("change",()=>{$("incident-range").value="custom";$("page-incidents").classList.add("page-incidents-custom");dateOverrides.incidents=null}));
+      function historyQuery() {
+        const q = new URLSearchParams({limit: $("history-size").value, offset: String(historyPage * Number($("history-size").value))});
+        const map = {status:"history-status", from:"history-from", to:"history-to", min_latency_ms:"history-min", max_latency_ms:"history-max", status_code:"history-code"};
+        Object.entries(map).forEach(([key,id]) => { const value=$(id).value; if(value!=='') q.set(key,value); });
+        if(dateOverrides.history){q.set("from",dateOverrides.history.from);q.set("to",dateOverrides.history.to)}
+        return q.toString();
+      }
+      async function loadHistoryPage() {
+        if(!detailEndpoint) return;
+        const size=Number($("history-size").value);
+        try {
+          const d=await api(`/api/endpoints/${Number(detailEndpoint.id)}/history?${historyQuery()}`);
+          historyTotal=d.total||0;
+          const rows=d.history||[];
+          $("history-list").innerHTML=rows.length?rows.slice().reverse().map(r=>`<div class="history-item"><span>${date(r.checked_at)}</span>${badge(r.status)}<span class="muted">HTTP ${esc(r.status_code??"—")}</span><b>${num(r.latency_ms)} ms</b></div>`).join(""):'<div class="empty">No checks match these filters.</div>';
+          $("history-count").textContent=`${historyTotal} matching checks`;
+          $("history-page").textContent=`Page ${historyPage+1} of ${Math.max(1,Math.ceil(historyTotal/size))}`;
+          $("history-prev").disabled=historyPage===0;
+          $("history-next").disabled=(historyPage+1)*size>=historyTotal;
+        } catch(e) { $("history-list").innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+      }
+      $("history-apply").addEventListener("click",()=>{historyPage=0;loadHistoryPage()});
+      $("history-size").addEventListener("change",()=>{historyPage=0;loadHistoryPage()});
+      $("history-prev").addEventListener("click",()=>{if(historyPage>0){historyPage--;loadHistoryPage()}});
+      $("history-next").addEventListener("click",()=>{if((historyPage+1)*Number($("history-size").value)<historyTotal){historyPage++;loadHistoryPage()}});
+
+      function incidentQuery() {
+        const size=Number($("incident-size").value||10); const q=new URLSearchParams({limit:String(size),offset:String(incidentPage*size)});
+        const map={status:"incident-status",type:"incident-type",from:"incident-from",to:"incident-to",endpoint_id:"incident-endpoint",search:"incident-search",min_duration_minutes:"incident-min-duration",max_duration_minutes:"incident-max-duration"};
+        Object.entries(map).forEach(([key,id])=>{const value=$(id).value.trim();if(value)q.set(key,value)});
+        if(dateOverrides.incidents){q.set("from",dateOverrides.incidents.from);q.set("to",dateOverrides.incidents.to)}
+        return q.toString();
+      }
+      async function loadIncidentPage(reset=false) {
+        if(reset) incidentPage=0;
+        try {
+          const d=await api(`/api/incidents?${incidentQuery()}`);
+          incidentTotal=d.total||0;
+          const rows=d.incidents||[];
+          $("incident-list").innerHTML=rows.length?rows.map(i=>`<div class="incident ${i.status==="RESOLVED"?"resolved":""}"><div class="incident-name"><b>${esc(i.endpoint_name)} · #${Number(i.id)}</b><small class="muted" style="display:block;margin-top:4px">${esc(i.type)} · ${esc(i.severity)}</small></div><div class="incident-status">${badge(i.status)}</div><div class="incident-reason"><b>${esc(i.reason)}</b><small class="muted" style="display:block;margin-top:5px">Detected: ${date(i.opened_at)} · ${i.resolved_at?"Recovered: "+date(i.resolved_at):"Awaiting recovery"}</small></div><div class="incident-meta">${i.duration_minutes===null?"Ongoing":num(i.duration_minutes)+" min"}<small style="display:block;margin-top:4px">Duration</small></div></div>`).join(""):'<div class="empty">No incidents match these filters.</div>';
+          $("incident-count").textContent=`${incidentTotal} matching incidents`;
+          $("incident-mttr").textContent=d.mttr_minutes===null?"—":num(d.mttr_minutes)+" min";
+          const size=Number($("incident-size").value||10);
+          $("incident-page").textContent=`Page ${incidentPage+1} of ${Math.max(1,Math.ceil(incidentTotal/size))}`;
+          $("incident-prev").disabled=incidentPage===0;
+          $("incident-next").disabled=(incidentPage+1)*size>=incidentTotal;
+        } catch(e) { $("incident-list").innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+      }
+      $("incident-apply").addEventListener("click",()=>loadIncidentPage(true));
+      $("incident-size").addEventListener("change",()=>loadIncidentPage(true));
+      $("incident-prev").addEventListener("click",()=>{if(incidentPage>0){incidentPage--;loadIncidentPage()}});
+      $("incident-next").addEventListener("click",()=>{const size=Number($("incident-size").value||10);if((incidentPage+1)*size<incidentTotal){incidentPage++;loadIncidentPage()}});
+      $("incident-export").addEventListener("click",()=>{const q=new URLSearchParams(incidentQuery());q.delete("limit");q.delete("offset");window.location.href="/api/incidents/export.csv?"+q.toString()});
+      function populateIncidentEndpoints(){const select=$("incident-endpoint");if(!select)return;const old=select.value;select.innerHTML='<option value="">All monitors</option>'+endpoints.map(e=>`<option value="${Number(e.id)}">${esc(e.name)}</option>`).join("");select.value=old;}
+      let analyticsCalendar = [], calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1), selectedCalendarDate = "";
+      function aggregateCalendar(rows) {
+        const grouped = {};
+        rows.forEach(r => {
+          const key = r.date;
+          if (!grouped[key]) grouped[key] = {date:key,healthy:0,degraded:0,down:0,total:0};
+          grouped[key].healthy += Number(r.healthy||0);
+          grouped[key].degraded += Number(r.degraded||0);
+          grouped[key].down += Number(r.down||0);
+          grouped[key].total += Number(r.total||0);
+        });
+        return grouped;
+      }
+      function calendarStatus(day) {
+        if (!day || !day.total) return "empty";
+        if (day.down) return "down";
+        if (day.degraded) return "degraded";
+        return "healthy";
+      }
+      function renderMiniCalendar() {
+        const grouped=aggregateCalendar(analyticsCalendar), today=new Date(), cells=[];
+        for(let offset=27;offset>=0;offset--){
+          const d=new Date(today); d.setDate(today.getDate()-offset);
+          const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+          cells.push(`<span class="mini-day ${calendarStatus(grouped[key])}" title="${key}: ${grouped[key]?.total||0} checks"></span>`);
+        }
+        $("sidebar-heatmap").innerHTML=cells.join("");
+      }
+      function renderCalendarMonth() {
+        const grouped=aggregateCalendar(analyticsCalendar), year=calendarMonth.getFullYear(), month=calendarMonth.getMonth();
+        $("calendar-month").textContent=calendarMonth.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+        const first=new Date(year,month,1), offset=(first.getDay()+6)%7, count=new Date(year,month+1,0).getDate();
+        const today=new Date(); const html=[];
+        ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>html.push(`<div class="calendar-weekday">${d}</div>`));
+        for(let i=0;i<offset;i++) html.push('<div></div>');
+        for(let day=1;day<=count;day++){
+          const key=[year,String(month+1).padStart(2,"0"),String(day).padStart(2,"0")].join("-");
+          const entry=grouped[key], future=new Date(year,month,day)>new Date(today.getFullYear(),today.getMonth(),today.getDate());
+          const status=calendarStatus(entry), selected=selectedCalendarDate===key?"selected":"";
+          html.push(`<button class="calendar-day ${status} ${selected}" data-calendar-date="${key}" ${future?"disabled":""}><span class="day-number">${day}</span><small>${entry?entry.total+" checks":"—"}</small></button>`);
+        }
+        $("uptime-calendar").innerHTML=html.join("");
+        $("calendar-prev").disabled=year===today.getFullYear()&&month===today.getMonth()-2;
+        $("calendar-next").disabled=year===today.getFullYear()&&month===today.getMonth();
+      }
+      function showCalendarDay(key) {
+        const day=aggregateCalendar(analyticsCalendar)[key];
+        selectedCalendarDate=key;
+        document.querySelectorAll("[data-calendar-date]").forEach(b=>b.classList.toggle("selected",b.dataset.calendarDate===key));
+        $("calendar-day-detail").innerHTML=day
+          ? `<b>${key}</b> · ${day.total} recorded checks <span class="green">· ${day.healthy} healthy</span> <span class="yellow">· ${day.degraded} degraded</span> <span class="red">· ${day.down} down</span><br><span class="muted">Observed availability: ${day.total?((day.healthy+day.degraded)/day.total*100).toFixed(1):"—"}% (HEALTHY + DEGRADED)</span>`
+          : `<b>${key}</b> · No checks were recorded.`;
+      }
+      $("uptime-calendar").addEventListener("click",e=>{const b=e.target.closest("[data-calendar-date]");if(b)showCalendarDay(b.dataset.calendarDate)});
+      $("calendar-prev").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendarMonth()});
+      $("calendar-next").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendarMonth()});
+      async function loadAdvancedAnalytics(){
+        try{
+          const days=90, d=await api(`/api/analytics?days=${days}`), rows=d.endpoints||[];
+          analyticsCalendar=d.uptime_calendar||[];
+          const avg=key=>{const vals=rows.map(r=>r[key]).filter(v=>v!==null&&v!==undefined);return vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+" ms":"—"};
+          $("analytics-p50").textContent=avg("p50_ms");$("analytics-p95").textContent=avg("p95_ms");$("analytics-p99").textContent=avg("p99_ms");
+          $("analytics-comparison").innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.uptime_pct===null?"—":num(r.uptime_pct)+"%"}</td><td>${r.sla_compliance_pct===null?"—":num(r.sla_compliance_pct)+"%"}</td><td>${num(r.p50_ms)} ms</td><td>${num(r.p95_ms)} ms</td><td>${num(r.p99_ms)} ms</td><td>${r.checks}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">No observations in this period.</td></tr>';
+          $("analytics-bars").innerHTML=rows.length?rows.map(r=>`<div><div style="display:flex;justify-content:space-between;margin-bottom:6px;gap:12px"><b>${esc(r.name)}</b><span>${r.uptime_pct===null?"—":num(r.uptime_pct)+"%"} availability · ${r.sla_compliance_pct===null?"—":num(r.sla_compliance_pct)+"%"} SLA</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,Number(r.uptime_pct)||0))}%"></i></div></div>`).join(""):'<div class="empty">No monitors available.</div>';
+          renderCalendarMonth();renderMiniCalendar();
+        }catch(e){toast("Analytics: "+e.message,true)}
+      }
+
       async function loadIntelligence() {
         try {
           const d = await api("/api/intelligence");
           intelligence = d.insights || [];
-          $("intelligence-list").innerHTML = intelligence.length
-            ? intelligence
-                .map(
-                  (i) =>
-                    `<div class="monitor-row" data-open="${Number(i.endpoint_id)}"><div class="monitor-icon">✧</div><div class="monitor-meta"><b>${esc(i.endpoint_name)}</b><small>${esc(i.insight)}</small></div><div class="monitor-right"><b>${i.reliability_score === null ? "—" : num(i.reliability_score) + " / 100"}</b><small class="${i.anomaly_detected ? "red" : "muted"}">${i.anomaly_detected ? "Latency anomaly" : "No anomaly"}</small></div></div>`,
-                )
-                .join("")
-            : '<div class="empty">No intelligence results yet.</div>';
+          const reliability = intelligence.length ? intelligence.map(i => `<div class="insight-row" data-open="${Number(i.endpoint_id)}"><div><b>${esc(i.endpoint_name)}</b><small>${esc(i.insight||"Reliability assessment unavailable.")}</small></div><div><b>Recommendation</b><small>${esc(i.recommendation||"Continue monitoring.")}</small></div><div class="insight-score">${i.reliability_score===null?"—":num(i.reliability_score)+" / 100"}</div></div>`).join("") : '<div class="empty">No reliability insights available yet.</div>';
+          const performance = intelligence.length ? intelligence.map(i => `<div class="insight-row" data-open="${Number(i.endpoint_id)}"><div><b>${esc(i.endpoint_name)}</b><small>${i.anomaly_detected?"Unusual latency activity detected":"No unusual latency deviation detected"}</small></div><div><b>${i.anomaly_detected?"Investigate deviation":"Baseline status"}</b><small>${esc(i.no_anomaly_explanation||"No anomaly does not guarantee endpoint health.")}</small></div><div class="insight-score"><span class="${i.anomaly_detected?"red":"green"}">${i.anomaly_detected?"Anomaly":"Normal"}</span></div></div>`).join("") : '<div class="empty">No performance insights available yet.</div>';
+          $("intelligence-reliability").innerHTML = reliability;
+          $("intelligence-performance").innerHTML = performance;
         } catch (e) {
-          $("intelligence-list").innerHTML =
-            `<div class="empty">${esc(e.message)}</div>`;
+          $("intelligence-reliability").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+          $("intelligence-performance").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
         }
       }
       $("intelligence-refresh").addEventListener("click", loadIntelligence);
@@ -1992,6 +2268,7 @@
         setAutoRefresh(e.target.checked),
       );
       loadData();
+      loadAdvancedAnalytics();
       setAutoRefresh(true);
     </script>
   </body>

@@ -1,11 +1,14 @@
 
 import asyncio
 import logging
+import csv
+import io
+from typing import Optional
 from pathlib import Path
 from contextlib import asynccontextmanager, suppress
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request, Query
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, HttpUrl, Field
 
 from database import init_db, get_conn, fetch_dashboard_data
@@ -15,6 +18,10 @@ from rate_limiter import check_rate_limit
 from intelligence import (
     get_endpoint_intelligence,
     get_endpoint_history,
+    get_filtered_history,
+    get_filtered_incidents,
+    get_analytics,
+    get_endpoint_daily_uptime,
 )
 
 logger = logging.getLogger(__name__)
@@ -53,7 +60,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="API Pulse — Real-Time Uptime & Incident Monitor",
+    title="Pingably — Real-Time API Uptime & Incident Monitor",
     lifespan=lifespan,
 )
 
@@ -167,32 +174,119 @@ async def get_all_intelligence(request: Request):
     return {"insights": results}
 
 
+@app.get("/api/endpoints/{endpoint_id}/uptime-calendar")
+async def get_endpoint_uptime_calendar(
+    endpoint_id: int,
+    request: Request,
+    days: int = Query(365, ge=1, le=730),
+):
+    await check_rate_limit(request, "status")
+    rows = get_endpoint_daily_uptime(endpoint_id, days=days)
+    if rows is None:
+        raise HTTPException(status_code=404, detail="Endpoint not found")
+    return {"endpoint_id": endpoint_id, "days": rows}
+
+
 @app.get("/api/endpoints/{endpoint_id}/history")
 async def get_endpoint_check_history(
     endpoint_id: int,
     request: Request,
-    limit: int = 100,
+    limit: int = Query(25, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    status: Optional[str] = None,
+    date_from: Optional[str] = Query(None, alias="from"),
+    date_to: Optional[str] = Query(None, alias="to"),
+    min_latency_ms: Optional[float] = Query(None, ge=0),
+    max_latency_ms: Optional[float] = Query(None, ge=0),
+    status_code: Optional[int] = Query(None, ge=100, le=599),
 ):
     await check_rate_limit(request, "status")
+    if status and status.upper() not in {"HEALTHY", "DEGRADED", "DOWN"}:
+        raise HTTPException(status_code=400, detail="Invalid status filter")
+    if min_latency_ms is not None and max_latency_ms is not None and min_latency_ms > max_latency_ms:
+        raise HTTPException(status_code=400, detail="Minimum latency cannot exceed maximum latency")
+    try:
+        result = get_filtered_history(endpoint_id, limit, offset, status, date_from, date_to,
+                                      min_latency_ms, max_latency_ms, status_code)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    if result is None:
+        raise HTTPException(status_code=404, detail="Endpoint not found")
+    # Preserve the original history key while adding pagination metadata.
+    return {"endpoint_id": endpoint_id, **result}
 
-    if limit < 1 or limit > 500:
-        raise HTTPException(
-            status_code=400,
-            detail="Limit must be between 1 and 500",
-        )
 
-    history = get_endpoint_history(endpoint_id, limit)
+@app.get("/api/incidents")
+async def list_incidents(
+    request: Request,
+    limit: int = Query(25, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    status: Optional[str] = None,
+    incident_type: Optional[str] = Query(None, alias="type"),
+    date_from: Optional[str] = Query(None, alias="from"),
+    date_to: Optional[str] = Query(None, alias="to"),
+    endpoint_id: Optional[int] = Query(None, ge=1),
+    search: Optional[str] = Query(None, max_length=120),
+    min_duration_minutes: Optional[float] = Query(None, ge=0),
+    max_duration_minutes: Optional[float] = Query(None, ge=0),
+):
+    await check_rate_limit(request, "status")
+    if status and status.upper() not in {"OPEN", "RESOLVED"}:
+        raise HTTPException(status_code=400, detail="Invalid incident status")
+    if incident_type and incident_type.upper() not in {"DOWN", "DEGRADED", "RECOVERED"}:
+        raise HTTPException(status_code=400, detail="Invalid incident type")
+    if min_duration_minutes is not None and max_duration_minutes is not None and min_duration_minutes > max_duration_minutes:
+        raise HTTPException(status_code=400, detail="Minimum duration cannot exceed maximum duration")
+    try:
+        return get_filtered_incidents(limit, offset, status, incident_type, date_from, date_to,
+                                      endpoint_id, search, min_duration_minutes, max_duration_minutes)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
-    if history is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Endpoint not found",
-        )
 
-    return {
-        "endpoint_id": endpoint_id,
-        "history": history,
-    }
+@app.get("/api/incidents/export.csv")
+async def export_incidents_csv(
+    request: Request,
+    status: Optional[str] = None,
+    incident_type: Optional[str] = Query(None, alias="type"),
+    date_from: Optional[str] = Query(None, alias="from"),
+    date_to: Optional[str] = Query(None, alias="to"),
+    endpoint_id: Optional[int] = Query(None, ge=1),
+    search: Optional[str] = Query(None, max_length=120),
+    min_duration_minutes: Optional[float] = Query(None, ge=0),
+    max_duration_minutes: Optional[float] = Query(None, ge=0),
+):
+    await check_rate_limit(request, "status")
+    try:
+        rows = []
+        export_offset = 0
+        while True:
+            result = get_filtered_incidents(100, export_offset, status, incident_type, date_from, date_to,
+                                            endpoint_id, search, min_duration_minutes, max_duration_minutes)
+            batch = result["incidents"]
+            rows.extend(batch)
+            export_offset += len(batch)
+            if not batch or export_offset >= result["total"]:
+                break
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(["Incident ID", "Endpoint", "Reason", "Status", "Type", "Detected at", "Recovered at", "Duration minutes"])
+        def safe_cell(value):
+            if isinstance(value, str) and value[:1] in ("=", "+", "-", "@"):
+                return "'" + value
+            return value
+        for item in rows:
+            writer.writerow([safe_cell(item.get("id")), safe_cell(item.get("endpoint_name")), safe_cell(item.get("reason")), safe_cell(item.get("status")),
+                             safe_cell(item.get("type")), safe_cell(item.get("opened_at")), safe_cell(item.get("resolved_at")), safe_cell(item.get("duration_minutes"))])
+        return Response(output.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=pingably-incidents.csv"})
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/analytics")
+async def analytics(request: Request, days: int = Query(30, ge=1, le=365)):
+    await check_rate_limit(request, "status")
+    return get_analytics(days)
 
 
 # --------------------------------------------------
@@ -201,7 +295,7 @@ async def get_endpoint_check_history(
 
 @app.get("/", response_class=HTMLResponse)
 def dashboard():
-    """Serve the standalone responsive API Pulse dashboard."""
+    """Serve the standalone responsive Pingably dashboard."""
     dashboard_file = Path(__file__).with_name("dashboard.html")
     return HTMLResponse(
         content=dashboard_file.read_text(encoding="utf-8"),

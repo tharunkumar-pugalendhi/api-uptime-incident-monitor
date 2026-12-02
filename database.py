@@ -90,6 +90,18 @@ def init_db():
             CREATE INDEX IF NOT EXISTS idx_check_logs_endpoint_time
             ON check_logs(endpoint_id, checked_at)
         """)
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_check_logs_endpoint_status
+            ON check_logs(endpoint_id, status, checked_at)
+        """)
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_incidents_status_opened
+            ON incidents(status, opened_at)
+        """)
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_incidents_endpoint_opened
+            ON incidents(endpoint_id, opened_at)
+        """)
 
         conn.commit()
 
